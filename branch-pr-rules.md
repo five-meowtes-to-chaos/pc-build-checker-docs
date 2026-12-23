@@ -6,5 +6,5 @@
 
 | 무엇 | 어디 |
 |---|---|
-| 코드 규칙 (브랜치·커밋·PR·main 보호·올리지 않는 것) | 코드 레포 [`pc-build-checker`의 CONTRIBUTING.md](https://github.com/five-meowtes-to-chaos/pc-build-checker/blob/main/CONTRIBUTING.md) — [PR #1](https://github.com/five-meowtes-to-chaos/pc-build-checker/pull/1) 리뷰 중 |
+| 코드 규칙 (브랜치·커밋·PR·main 보호·올리지 않는 것) | 코드 레포 [`pc-build-checker`의 CONTRIBUTING.md](https://github.com/five-meowtes-to-chaos/pc-build-checker/blob/main/CONTRIBUTING.md) — [PR #1](https://github.com/five-meowtes-to-chaos/pc-build-checker/pull/1)로 합침 (12/23, 서연 승인) |
 | 문서 레포 규칙 (main에 바로 올림, 올리지 않는 것) | 이 레포의 [CONTRIBUTING.md](CONTRIBUTING.md) |
