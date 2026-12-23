@@ -3,7 +3,7 @@
 > 담당: DevOps·릴리즈 이서연 (백업 황하윤) / 정리: 데이터·VoC 이종민 (2026-12-23)
 > 출처: 서연 초안 「브랜치·PR 규칙」(12/23)의 문서 레포 부분 + 지금까지 `01-problem.md`에서 써 온 방식. 다다익선 CRM 저장소(DaDaYikSun/CRM) 규칙에서 가져온 것은 `[제안]`으로 표시함.
 > 표기: `[?]` 미정 / `[제안]` 팀 확인 전 / (서연 12/23) = 담당자가 정한 것
-> 코드 규칙(브랜치·커밋·PR)은 코드 레포 [`pc-build-checker`의 CONTRIBUTING.md](https://github.com/five-meowtes-to-chaos/pc-build-checker/blob/main/CONTRIBUTING.md)에 있음 (코드 레포 [PR #1](https://github.com/five-meowtes-to-chaos/pc-build-checker/pull/1)이 합쳐지면 열림).
+> 코드 규칙(브랜치·커밋·PR)은 코드 레포 [`pc-build-checker`의 CONTRIBUTING.md](https://github.com/five-meowtes-to-chaos/pc-build-checker/blob/main/CONTRIBUTING.md)에 있음 (12/23 [PR #1](https://github.com/five-meowtes-to-chaos/pc-build-checker/pull/1)로 합침, 서연 승인).
 
 ## 0. 한눈에 보기
 
