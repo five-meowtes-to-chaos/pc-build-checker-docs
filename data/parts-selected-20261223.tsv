@@ -1,0 +1,44 @@
+kind	slot	tier	name	price	malls	pcode	a_key	a	b_key	b	c_key	c	note
+CPU	AMD 입문	입문	AMD 라이젠5 7500F 멀티팩	156170	240	21694499	socket	AM5	max_w	88			
+CPU	AMD 보급	보급	AMD 라이젠5 9600X 멀티팩	257990	192	62794079	socket	AM5	max_w	88			
+CPU	AMD 중상급	중상급	AMD 라이젠7 7800X3D 멀티팩	320000	239	19627934	socket	AM5	max_w	162			
+CPU	AMD 상급	상급	AMD 라이젠7 9800X3D 멀티팩	526480	278	70531547	socket	AM5	max_w	162			다나와에 PPT 없음(TDP 120W). 162W는 7800X3D와 같은 값으로 둠
+CPU	AMD 작업 최상급	작업 최상급	AMD 라이젠9 9950X 멀티팩	815410	110	63140417	socket	AM5	max_w	230			
+CPU	인텔 입문	입문	인텔 코어 울트라5 225F 정품	188490	161	74123111	socket	LGA1851	max_w	121			
+CPU	인텔 보급	보급	인텔 코어 울트라5 250K Plus 정품	298200	211	108424451	socket	LGA1851	max_w	159			
+CPU	인텔 중상급	중상급	인텔 코어 울트라7 270K Plus 정품	423260	196	108424286	socket	LGA1851	max_w	250			
+CPU	인텔 상급	상급	인텔 코어 울트라9 285K 정품	903480	117	69059459	socket	LGA1851	max_w	250			
+보드	A620	입문	BIOSTAR A620MS-E 제이씨현	88300	105	97903310	socket	AM5	size	M-ATX	ram_slots	2	
+보드	B650 작은 것	보급~중상급	MSI PRO B650M-B	102080	180	57295043	socket	AM5	size	M-ATX	ram_slots	2	
+보드	B650 큰 것	보급~중상급	MSI MAG B650 토마호크 WIFI	241370	202	17971181	socket	AM5	size	ATX	ram_slots	4	
+보드	B850	상급	GIGABYTE B850M FORCE V2 피씨디렉트	139000	122	106704263	socket	AM5	size	M-ATX	ram_slots	2	
+보드	X870	작업 최상급	GIGABYTE X870 EAGLE WIFI7 피씨디렉트	284470	137	67852706	socket	AM5	size	ATX	ram_slots	4	
+보드	H810	입문	MAXSUN 챌린저 H810M-F 디앤디컴	83330	91	103130498	socket	LGA1851	size	M-ATX	ram_slots	2	
+보드	B860 작은 것	보급~중상급	ASRock B860M-X Gen5 에즈윈	138570	108	104966246	socket	LGA1851	size	M-ATX	ram_slots	2	
+보드	B860 큰 것	보급~중상급	ASRock B860 Pro-A 에즈윈	208050	110	92360492	socket	LGA1851	size	ATX	ram_slots	4	
+보드	Z890	상급	GIGABYTE Z890 UD 피씨디렉트	285850	138	69699425	socket	LGA1851	size	ATX	ram_slots	4	
+램	16GB 5600	입문	PATRIOT DDR5-5600 CL46 EVO 8GB x2	334660	91	57709760	gb	16	height	32			낱개 167330원 2개
+램	32GB 5600	보급	AGI DDR5-5600 CL46 UD238 서린 16GB x2	648000	96	99737048	gb	32	height	31.3			낱개 324000원 2개. 2개 묶음 최저가 724500원보다 쌈
+램	32GB 6000 낮은 것	중급~상급	Apacer DDR5-6000 CL38 NOX BLACK 32GB(16Gx2)	711550	68	99887372	gb	32	height	32			
+램	32GB 6000 높은 것	중급~상급	PATRIOT DDR5-6000 CL30 VIPER Elite 5 32GB(16Gx2)	719980	66	75466037	gb	32	height	43			
+램	64GB 6000	최상급	TeamGroup T-Force DDR5-6000 CL38 Delta RGB 서린 64GB(32Gx2)	1825980	82	19552994	gb	64	height	46.1			
+저장장치	1TB	입문~상급	ESSENCORE KLEVV CRAS C910G 1TB	210000	110	98242505	tb	1	cell	TLC			
+저장장치	1TB	입문~상급	키오시아 EXCERIA PLUS G3 1TB	251000	164	30271115	tb	1	cell	TLC			
+저장장치	1TB	입문~상급	YMTC ZHITAI TiPlus7100s 1TB	267000	178	122687478	tb	1	cell	TLC			
+저장장치	2TB	최상급	ESSENCORE KLEVV CRAS C910G 2TB	391340	103	98242532	tb	2	cell	TLC			
+저장장치	2TB	최상급	YMTC ZHITAI TiPlus7100s 2TB	448000	96	122687473	tb	2	cell	TLC			
+파워	브론즈 550W	입문~보급	쿨러마스터 X 오쓰 BRONZE 550 ATX3.1 블랙	46390	56	123798448	watt	550	length	140	pin16	N	
+파워	브론즈 650W	중급	쿨러마스터 X 오쓰 BRONZE 650 ATX3.1 블랙	53100	56	123798474	watt	650	length	140	pin16	N	
+파워	골드 650W	중상급	MSI MAG A650GLS 80PLUS골드 풀모듈러 ATX3.1	80080	137	96059372	watt	650	length	150	pin16	Y	더 싼 3개는 16핀 케이블이 없어 넘김
+파워	골드 750W	중상급~상급	AONE 시그니처 750W 80PLUS골드 풀모듈러 ATX3.1 블랙	81350	111	103750379	watt	750	length	140	pin16	Y	
+파워	골드 850W	상급~최상급	AONE 시그니처 850W 80PLUS골드 풀모듈러 ATX3.1 블랙	88300	112	103750481	watt	850	length	140	pin16	Y	
+파워	골드 1000W	최상급	엔티스 EG 1000W 80PLUS골드 풀모듈러 ATX3.1	99010	104	65925125	watt	1000	length	140	pin16	Y	
+파워	골드 1200W	최상급	맥스엘리트 STARS CYGNUS 1200W 80PLUS골드 풀모듈러 ATX3.1	175590	123	90500444	watt	1200	length	145	pin16	Y	
+쿨러	저발열 공랭	입문~보급	잘만 CNPS4X V2 블랙	14540	117	78310442	tdp	150	height	135	rad	0	
+쿨러	저발열 공랭	보급~중급	darkFlash ELLSWORTH S31 CORE RGB 화이트	17290	110	122675452	tdp	220	height	152	rad	0	
+쿨러	중발열 공랭	중상급	DEEPCOOL AG400 G2 블랙	20510	123	106047347	tdp	230	height	154.5	rad	0	
+쿨러	중발열 공랭 듀얼	상급	잘만 CNPS12X BP 휨제로 ARGB 블랙	33820	107	123032269	tdp	260	height	153	rad	0	
+쿨러	높은 공랭(간섭 확인용)	상급	Ocypus Delta A62 EX Digital 블랙	60560	78	124789938	tdp	250	height	164	rad	0	
+쿨러	고발열 수랭 240	상급	ID-COOLING FX 240 INF 데이븐 블랙	57280	160	76465346	tdp	300	height	0	rad	2	
+쿨러	고발열 수랭 360	최상급	마이크로닉스 ICEROCK CL-360 블랙	49900	155	122628555	tdp	310	height	0	rad	3	
+쿨러	고발열 수랭 360	최상급	Antec Ultra 360 ARGB 블랙	53410	73	124046484	tdp	300	height	0	rad	3	

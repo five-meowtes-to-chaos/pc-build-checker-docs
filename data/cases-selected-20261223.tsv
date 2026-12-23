@@ -1,0 +1,10 @@
+slot	name	price	malls	pcode	board	gpu_max	cooler_max	psu_max	rad_max	front	note
+작은 것	darkFlash DMO21 블랙	19530	68	123993804	M-ATX	300	160	160	0	메쉬	라디에이터는 다나와에 없음(공랭만). 더 싼 DAVEN AQUA Lite(19000원)는 파워 허용 140mm라 여유가 0이어서 넘김
+작은 것	3RSYS R120 블랙	28520	126	28025648	M-ATX	320	160	180	2	솔리드	
+중간 막힌 전면	DAVEN 아쿠아 마린보이 블랙	32990	110	99637679	ATX	360	170	160	2	강화유리	상단 240mm
+중간 막힌 전면	DAVEN AQUA 다이버 블랙	39180	125	65426303	ATX	400	165	220	3	강화유리	상단 360mm
+중간 메시 330mm 미만	잘만 N6 백사십 블랙	36090	94	99556778	ATX	325	175	150	2	메쉬	
+중간 메시 340~360mm	darkFlash DK200 NEO MESH RGB 식스팬 블랙	42030	107	122699730	ATX	340	165	200	2	메쉬	전면 280mm
+중간 메시 360mm 이상	DAVEN D7 Mesh 세븐팬 블랙	47500	139	102621416	ATX	400	170	200	3	메쉬	상단·전면 360mm
+중간 메시 높은 쿨러용	darkFlash DRX90 AERO MESH RGB 블랙	53520	98	122679643	ATX	395	185	280	3	메쉬	라디에이터는 다나와에 없어 제조사 DRX90 Mesh 페이지 값(상단 360mm). AERO 모델은 확인 필요
+큰 것	BRAVOTEC GUARDIAN 3100M V2 타이탄 글래스 블랙	82080	103	18419840	ATX	380	180	280	3	메쉬	상단·전면 360mm
