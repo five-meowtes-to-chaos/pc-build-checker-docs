@@ -3,6 +3,7 @@
 > 입력: 석민 작업 목록 v0.1 OWN-2 / `s4-screenshot-flow.md` (v0.3) / 석민 DB·API 초안 v0.3 3-9 `POST /owned-parts/read` / `05-policy.md` (v1.1) P8, P16\~P18 / `01-problem.md` (v2.40) 5-1, 7절
 > 작성: 데이터·VoC 이종민 (2026-12-24, Claude와 정리)
 > 표기: `[?]` 모름·미정 / `[제안]` 팀 채택 전
+> 변경: **v0.2 (2026-12-24, 이종민 작성)** 작업 관리자는 GPU 화면만(램은 msinfo 총 용량), 모델 ID 확인, 보드 줄 이름 '기본 보드', 시험 스크립트(7절)
 > 변경: **v0.1 (2026-12-24, 이종민 작성)** 처음 만듦
 
 ## 0. 나누는 선
@@ -15,10 +16,10 @@
 
 ## 1. 보내는 것
 
-- 그림 2장: `systemInfo` (msinfo32 첫 화면), `taskManager` (작업 관리자 성능 탭). 30쌍은 작업 관리자 메모리 화면도 찍혀 있음 (종민 12/24 확인) → 램 종류는 `memoryHeader`에서 읽음
+- 그림 2장: `systemInfo` (msinfo32 첫 화면), `taskManager` (작업 관리자 성능 탭 **GPU 화면**, 정답표 '찍는 법'). 메모리 화면은 없음 (종민 12/24: 아까 말한 메모리 화면은 CPU-Z memory 탭) → 램은 msinfo `installedRam` 총 용량만 읽음. 정답도 총 용량 GB만 봄 (정답표 31행)
 - 그림은 메모리에서만 쓰고 **저장·로그에 남기지 않는다** (P16)
-- 설정 `[제안]`: `temperature: 0`, `responseMimeType: "application/json"`, `responseSchema`는 3절
-- 모델: Gemini 3.5 Flash Lite 무료 (분당 15·하루 500, 01 v2.10). `[?]` 정확한 모델 ID는 서연 확인
+- 설정 `[제안]`: `responseMimeType: "application/json"`, `responseSchema`는 3절. temperature는 기본값 그대로
+- 모델: Gemini 3.5 Flash Lite 무료 (분당 15·하루 500, 01 v2.10). 모델 ID `gemini-3.5-flash-lite` (Google 공식 문서, 12/24 확인)
 
 ## 2. 프롬프트 `[제안]`
 
@@ -32,15 +33,15 @@ The system name and user name may be hidden with a box. Ignore hidden areas.
 
 From Image 1, copy the value of these rows (Korean or English label):
 - processor: "프로세서" / "Processor"
-- baseboardManufacturer: "베이스보드 제조업체" / "BaseBoard Manufacturer"
-- baseboardProduct: "베이스보드 제품" / "BaseBoard Product"
+- baseboardManufacturer: "기본 보드 제조업체" or "베이스보드 제조업체" / "BaseBoard Manufacturer"
+- baseboardProduct: "기본 보드 제품" or "베이스보드 제품" / "BaseBoard Product"
   (Use the BaseBoard rows, NOT "시스템 모델" / "System Model".)
 - platformRole: "플랫폼 역할" / "Platform Role"
 - installedRam: "설치된 실제 메모리(RAM)" / "Installed Physical Memory (RAM)"
 
 From Image 2, copy:
 - every GPU shown in the left list or the header: its label (e.g. "GPU 0") and full name
-- memory, if the Memory page is visible: the total with type in the header (e.g. "16.0GB DDR4"),
+- memory, only if the Memory page is visible: the total with type in the header (e.g. "16.0GB DDR4"),
   speed, and form factor ("폼 팩터" / "Form factor", e.g. "DIMM", "SODIMM", "칩 행" / "Row of chips")
 
 Rules:
@@ -98,7 +99,7 @@ Rules:
 ```json
 {
   "systemInfo": { "readable": true, "processor": "AMD Ryzen 5 5600 6-Core Processor, 3501Mhz, 6 코어, 12 논리 프로세서", "baseboardManufacturer": "Micro-Star International Co., Ltd.", "baseboardProduct": "B550M PRO-VDH WIFI (MS-7C95)", "platformRole": "데스크톱", "installedRam": "16.0GB" },
-  "taskManager": { "readable": true, "gpus": [ { "label": "GPU 0", "name": "NVIDIA GeForce RTX 5060" } ], "memoryHeader": "16.0GB DDR4", "memorySpeed": "3200 MT/s", "memoryFormFactor": "DIMM" }
+  "taskManager": { "readable": true, "gpus": [ { "label": "GPU 0", "name": "NVIDIA GeForce RTX 5060" } ], "memoryHeader": null, "memorySpeed": null, "memoryFormFactor": null }
 }
 ```
 
@@ -111,7 +112,7 @@ Rules:
 | 3 | 두 그림 다 `readable: false`이거나 4칸이 다 null → 한 번 다시 읽음 | 또 그러면 `UNREADABLE`(`kind: null`) → `RETAKE` | P18 |
 | 4 | GPU 고르기: 여러 개면 외장(NVIDIA GeForce·AMD Radeon RX·Intel Arc) 우선, 내장(Intel UHD/Iris, "AMD Radeon(TM) Graphics")은 뺌 | GPU `readText` 하나 | OWN-2 "외장을 읽는다" |
 | 5 | 보드 `readText` = `baseboardProduct` (괄호 속 MS-xxxx 같은 내부 번호는 OWN-3에서 떼고 맞춤 `[제안]`) | BOARD `readText` | OWN-2 "베이스보드 줄" |
-| 6 | 램 `readText` = `memoryHeader`가 있으면 그것, 없으면 `installedRam` | RAM `readText` | 3-9 예 "16.0GB DDR4" |
+| 6 | 램 `readText` = `installedRam` (예: "16.0GB"). 메모리 화면이 혹시 보이면 `memoryHeader` | RAM `readText` | 정답표 31행 "총 용량 GB" |
 | 7 | 한 칸만 null → 그 칸만 `UNREADABLE`(`kind` 있음), 나머지는 OWN-3으로 | 칸별 `match` | S4 경우 2 |
 | 8 | 파워·케이스·쿨러는 항상 | `NOT_IN_SCREENSHOT` → `PICK_PART` | P9 |
 
@@ -131,6 +132,15 @@ Rules:
 
 ## 6. 남은 것
 
-- `[?]` 정확한 모델 ID (서연)
+- `[?]` 석민 3-9 예시의 램 `readText` "16.0GB DDR4" → 스크린샷에는 램 종류가 안 나와서 "16.0GB"가 됨. 램 종류는 CPU 소켓으로 정하고(AM4 DDR4, AM5 DDR5), LGA1700만 묻는 지금 규칙(P12)으로 되는지 석민 확인
+- `[?]` 노트북 신호 중 '칩 행'은 메모리 화면이 없어 거의 안 쓰임. 플랫폼 역할·'Laptop' 둘로 N01\~N03이 잡히는지 시험으로 확인
 - `[?]` 시간 초과 기준 몇 초로 할지 `[제안]` 15초
 - `[제안]` 2절 프롬프트, 4절 외장 판별 단어 목록 — 30쌍으로 돌려 보고 고침
+
+## 7. 시험 스크립트 `own2_eval.py` (종민 PC)
+
+- 하는 일: 사진 2장을 Gemini로 읽음 → 4절 규칙 → 정답표와 4칸 비교 → `own2_result.csv`(정답표 R\~Y·AA열 순서), `own2_summary.txt`(정확도, 칸별·모드·언어·윈도우·해상도별, 틀린 칸 목록)
+- 채점 기준: 정답표 '찍는 법·목표' 28\~32행 그대로 — CPU 모델명, 보드 제조사+모델명(MSI = Micro-Star, 괄호 코드 무시), 램 총 GB, 그래픽카드 칩셋(RTX 4070 정답에 4070 SUPER는 틀림), 내장만 있으면 '내장'
+- 입력: 드라이브에서 내려받은 사진 폴더, 정답표 시트 CSV, 환경 변수 `GEMINI_API_KEY`. `--grade-only`로 저장한 답을 다시 채점(호출 한도 안 씀)
+- 레포에 두지 않음: 사진, Gemini 답(`gemini/` 폴더), 결과 파일, 키. 스크립트는 써 본 뒤 코드 레포에 PR (종민 12/24)
+- 정답표 '파란 칸'(AI 읽은 값·맞음)은 구현 뒤 하윤(QA)이 채우는 곳이라 스크립트가 직접 쓰지 않음
