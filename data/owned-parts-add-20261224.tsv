@@ -1,0 +1,13 @@
+kind	name	socket	ram	max_w	vram_gb	max_w_source	note
+CPU	인텔 코어i7-9700K	LGA1151v2	DDR4	128		추정(TDP 95W × 1.35)	OWN-3 시험에서 목록 밖 (S06·S07)
+CPU	인텔 코어i7-8086K	LGA1151v2	DDR4	128		추정(TDP 95W × 1.35)	OWN-3 시험에서 목록 밖 (S14·S15)
+CPU	인텔 코어i3-7100	LGA1151	DDR4	69		추정(TDP 51W × 1.35)	LGA1151 v1 (6·7세대), v2와 따로 (석민 12/24). S20·S21
+CPU	AMD 라이젠5 1600	AM4	DDR4	88		계산(TDP 65W × 1.35)	S08·S09
+CPU	AMD 라이젠5 5600G	AM4	DDR4	88		계산(TDP 65W × 1.35)	내장 그래픽 있음. S18·S19
+그래픽카드	RTX 4070 Ti				12	석민이 모음	S01·S02·S30·P01
+그래픽카드	RTX 2070				8	석민이 모음	S06·S07
+그래픽카드	RTX 2080 Ti				11	석민이 모음	S14·S15
+그래픽카드	RTX 4080 SUPER				16	석민이 모음	S10·S11·S22·S23
+그래픽카드	RX 570 4GB				4	석민이 모음	같은 이름에 4GB·8GB가 있어 전용 메모리로 구분. S08·S09
+그래픽카드	RX 570 8GB				8	석민이 모음	같은 이름에 4GB·8GB가 있어 전용 메모리로 구분
+그래픽카드	RTX 5060 Ti 8GB				8	석민이 모음	판매 목록은 16GB뿐이라 8GB는 가진 부품용으로 (석민 12/24)
