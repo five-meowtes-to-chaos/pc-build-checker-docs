@@ -3,6 +3,7 @@
 > 입력: 석민 작업 목록 v0.1 OWN-2 / `s4-screenshot-flow.md` (v0.3) / 석민 DB·API 초안 v0.3 3-9 `POST /owned-parts/read` / `05-policy.md` (v1.2) P8, P16\~P18 / `01-problem.md` (v2.40) 5-1, 7절
 > 작성: 데이터·VoC 이종민 (2026-12-24, Claude와 정리)
 > 표기: `[?]` 모름·미정 / `[제안]` 팀 채택 전
+> 변경: **v0.5 (2026-12-24, 이종민 작성)** GPU 화면의 전용 메모리도 읽음(같은 이름에 메모리만 다른 그래픽카드 구분, 석민 12/24). 파워·케이스·쿨러 안내는 읽은 직후가 아니라 바꿀 부품이 정해진 뒤. 스크립트 v0.6
 > 변경: **v0.4 (2026-12-24, 이종민 작성)** 30쌍 시험 결과 120/120 (8절), 램은 시스템 정보 총 용량 먼저·GPU 이름은 오른쪽 위 큰 글씨
 > 변경: **v0.3 (2026-12-24, 이종민 작성)** 석민 답: 램 종류는 소켓으로(P12 v1.2), 키는 각자 AI Studio 무료 키, 429면 30초 쉬고 다시
 > 변경: **v0.2 (2026-12-24, 이종민 작성)** 작업 관리자는 GPU 화면만(램은 msinfo 총 용량), 모델 ID 확인, 보드 줄 이름 '기본 보드', 시험 스크립트(7절)
@@ -43,6 +44,7 @@ From Image 1, copy the value of these rows (Korean or English label):
 
 From Image 2, copy:
 - headerGpuName: the GPU name written large at the top right of the GPU page (this is the full name)
+- dedicatedGpuMemory: the "전용 GPU 메모리" / "Dedicated GPU memory" value on the GPU page, as shown (e.g. "1.2/8.0GB")
 - every GPU shown in the left list: its label (e.g. "GPU 0") and name
   (The left list often cuts long names with "..." — copy them as shown, do not complete them.)
 - memory, only if the Memory page is visible: the total with type in the header (e.g. "16.0GB DDR4"),
@@ -88,11 +90,12 @@ Rules:
           }
         },
         "headerGpuName": { "type": "STRING", "nullable": true },
+        "dedicatedGpuMemory": { "type": "STRING", "nullable": true },
         "memoryHeader": { "type": "STRING", "nullable": true },
         "memorySpeed": { "type": "STRING", "nullable": true },
         "memoryFormFactor": { "type": "STRING", "nullable": true }
       },
-      "required": ["readable", "headerGpuName", "gpus", "memoryHeader", "memorySpeed", "memoryFormFactor"]
+      "required": ["readable", "headerGpuName", "dedicatedGpuMemory", "gpus", "memoryHeader", "memorySpeed", "memoryFormFactor"]
     }
   },
   "required": ["systemInfo", "taskManager"]
@@ -119,7 +122,8 @@ Rules:
 | 5 | 보드 `readText` = `baseboardProduct` (괄호 속 MS-xxxx 같은 내부 번호는 OWN-3에서 떼고 맞춤 `[제안]`) | BOARD `readText` | OWN-2 "베이스보드 줄" |
 | 6 | 램 `readText` = `installedRam` (예: "16.0GB"). `memoryHeader`는 `installedRam`이 없고 "/"가 없을 때만 (GPU 화면의 "8.0/31.4GB" 사용량을 램으로 읽은 적 있음, 8절) | RAM `readText` | 정답표 31행 "총 용량 GB" |
 | 7 | 한 칸만 null → 그 칸만 `UNREADABLE`(`kind` 있음), 나머지는 OWN-3으로 | 칸별 `match` | S4 경우 2 |
-| 8 | 파워·케이스·쿨러는 항상 | `NOT_IN_SCREENSHOT` → `PICK_PART` | P9 |
+| 7-1 | 전용 메모리 = `dedicatedGpuMemory`의 "/" 뒤 숫자(예: "1.2/8.0GB" → 8). 내장만 있으면 비움. OWN-3이 RTX 5060 Ti 8·16GB, RX 570 4·8GB 같은 쌍을 구분하는 데 씀 | GPU 전용 메모리 | 석민 12/24 |
+| 8 | 파워·케이스·쿨러는 읽은 직후에 묻지 않음. 바꿀 부품이 정해진 뒤 3-2 `questions`로 필요한 것만 | — | P9, 석민 12/24 |
 
 - 4칸(CPU·보드·램·GPU)의 `readText`가 지표 ① 정확도 비교 대상이다 (EVAL-2)
 
@@ -140,6 +144,7 @@ Rules:
 - `[?]` 노트북 신호 중 '칩 행'은 메모리 화면이 없어 거의 안 쓰임. 플랫폼 역할·'Laptop' 둘로 N01\~N03이 잡히는지 시험으로 확인
 - `[?]` 시간 초과 기준 몇 초로 할지 `[제안]` 15초
 - `[제안]` 2절 프롬프트, 4절 외장 판별 단어 목록 — 30쌍으로 돌려 보고 고침
+- 전용 메모리를 더한 프롬프트로 30쌍 다시 돌리기 (종민 PC, 약 35회 호출). 120칸이 그대로인지, 전용 메모리를 다 읽는지 확인
 
 ## 7. 시험 스크립트 `own2_eval.py` (종민 PC)
 
