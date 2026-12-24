@@ -3,6 +3,7 @@
 > 입력: 석민 작업 목록 v0.1 OWN-2 / `s4-screenshot-flow.md` (v0.3) / 석민 DB·API 초안 v0.3 3-9 `POST /owned-parts/read` / `05-policy.md` (v1.2) P8, P16\~P18 / `01-problem.md` (v2.40) 5-1, 7절
 > 작성: 데이터·VoC 이종민 (2026-12-24, Claude와 정리)
 > 표기: `[?]` 모름·미정 / `[제안]` 팀 채택 전
+> 변경: **v0.4 (2026-12-24, 이종민 작성)** 30쌍 시험 결과 120/120 (8절), 램은 시스템 정보 총 용량 먼저·GPU 이름은 오른쪽 위 큰 글씨
 > 변경: **v0.3 (2026-12-24, 이종민 작성)** 석민 답: 램 종류는 소켓으로(P12 v1.2), 키는 각자 AI Studio 무료 키, 429면 30초 쉬고 다시
 > 변경: **v0.2 (2026-12-24, 이종민 작성)** 작업 관리자는 GPU 화면만(램은 msinfo 총 용량), 모델 ID 확인, 보드 줄 이름 '기본 보드', 시험 스크립트(7절)
 > 변경: **v0.1 (2026-12-24, 이종민 작성)** 처음 만듦
@@ -41,7 +42,9 @@ From Image 1, copy the value of these rows (Korean or English label):
 - installedRam: "설치된 실제 메모리(RAM)" / "Installed Physical Memory (RAM)"
 
 From Image 2, copy:
-- every GPU shown in the left list or the header: its label (e.g. "GPU 0") and full name
+- headerGpuName: the GPU name written large at the top right of the GPU page (this is the full name)
+- every GPU shown in the left list: its label (e.g. "GPU 0") and name
+  (The left list often cuts long names with "..." — copy them as shown, do not complete them.)
 - memory, only if the Memory page is visible: the total with type in the header (e.g. "16.0GB DDR4"),
   speed, and form factor ("폼 팩터" / "Form factor", e.g. "DIMM", "SODIMM", "칩 행" / "Row of chips")
 
@@ -84,11 +87,12 @@ Rules:
             "required": ["name"]
           }
         },
+        "headerGpuName": { "type": "STRING", "nullable": true },
         "memoryHeader": { "type": "STRING", "nullable": true },
         "memorySpeed": { "type": "STRING", "nullable": true },
         "memoryFormFactor": { "type": "STRING", "nullable": true }
       },
-      "required": ["readable", "gpus", "memoryHeader", "memorySpeed", "memoryFormFactor"]
+      "required": ["readable", "headerGpuName", "gpus", "memoryHeader", "memorySpeed", "memoryFormFactor"]
     }
   },
   "required": ["systemInfo", "taskManager"]
@@ -111,9 +115,9 @@ Rules:
 | 1 | 호출 실패·429·시간 초과·JSON이 스키마와 다름 → **한 번 다시** 부름 | 또 실패하면 `AI_LIMIT` → `PICK_PART`, `parts: []` | P18, 3-9 |
 | 2 | 노트북 신호 하나라도: `platformRole`이 "모바일"/"Mobile", `memoryFormFactor`가 "칩 행"/"Row of chips", GPU 이름에 "Laptop" | `device: LAPTOP`, `LAPTOP` → `STOP`, `parts: []` | P8, S4 경우 1 |
 | 3 | 두 그림 다 `readable: false`이거나 4칸이 다 null → 한 번 다시 읽음 | 또 그러면 `UNREADABLE`(`kind: null`) → `RETAKE` | P18 |
-| 4 | GPU 고르기: 여러 개면 외장(NVIDIA GeForce·AMD Radeon RX·Intel Arc) 우선, 내장(Intel UHD/Iris, "AMD Radeon(TM) Graphics")은 뺌 | GPU `readText` 하나 | OWN-2 "외장을 읽는다" |
+| 4 | GPU 이름은 GPU 화면 오른쪽 위 큰 글씨(`headerGpuName`)를 같이 읽고, 왼쪽 목록에서 "..."로 잘린 이름은 버림 (8절 S02). 여러 개면 외장(NVIDIA GeForce·AMD Radeon RX·Intel Arc) 우선, 내장(Intel UHD/Iris, "AMD Radeon(TM) Graphics")은 뺌 | GPU `readText` 하나 | OWN-2 "외장을 읽는다" |
 | 5 | 보드 `readText` = `baseboardProduct` (괄호 속 MS-xxxx 같은 내부 번호는 OWN-3에서 떼고 맞춤 `[제안]`) | BOARD `readText` | OWN-2 "베이스보드 줄" |
-| 6 | 램 `readText` = `installedRam` (예: "16.0GB"). 메모리 화면이 혹시 보이면 `memoryHeader` | RAM `readText` | 정답표 31행 "총 용량 GB" |
+| 6 | 램 `readText` = `installedRam` (예: "16.0GB"). `memoryHeader`는 `installedRam`이 없고 "/"가 없을 때만 (GPU 화면의 "8.0/31.4GB" 사용량을 램으로 읽은 적 있음, 8절) | RAM `readText` | 정답표 31행 "총 용량 GB" |
 | 7 | 한 칸만 null → 그 칸만 `UNREADABLE`(`kind` 있음), 나머지는 OWN-3으로 | 칸별 `match` | S4 경우 2 |
 | 8 | 파워·케이스·쿨러는 항상 | `NOT_IN_SCREENSHOT` → `PICK_PART` | P9 |
 
@@ -146,3 +150,16 @@ Rules:
 - 간격: 쌍마다 4.5초 쉼(분당 15회 아래). 429(한도)면 30초 쉬고 한 번 다시 부름 → 시험이 한도 때문에 AI_LIMIT으로 낮게 나오지 않게. 그래도 AI_LIMIT이면 요약에 따로 셈
 - 레포에 두지 않음: 사진, Gemini 답(`gemini/` 폴더), 결과 파일, 키. 스크립트는 써 본 뒤 코드 레포에 PR (종민 12/24)
 - 정답표 '파란 칸'(AI 읽은 값·맞음)은 구현 뒤 하윤(QA)이 채우는 곳이라 스크립트가 직접 쓰지 않음
+
+## 8. 30쌍 시험 결과 (12/24, 종민 PC, `own2_eval.py`)
+
+| 차례 | 결과 | 고친 것 |
+|---|---|---|
+| 1 (S01·S02) | 8칸 중 7 | S02 그래픽카드를 왼쪽 목록의 잘린 이름 "NVIDIA GeForce R..."로 읽음 (창을 좁게 캡처한 쌍) → 오른쪽 위 큰 글씨 이름을 따로 읽게 함 (v0.4) |
+| 2 (전체) | 120칸 중 117 = 97.5% | 램 3칸(S04·S08·S09): GPU 화면의 그래픽 메모리 사용량 "8.0/31.4GB"를 램으로 씀 → 시스템 정보 총 용량을 먼저 쓰고 "/"가 있으면 버림 (v0.5) |
+| 3 (저장한 답으로 다시 채점) | **120칸 중 120 = 100%** | — |
+
+- 노트북 N01\~N03: 3쌍 모두 `LAPTOP` / 데스크톱에 노트북 안내가 잘못 뜬 쌍 0 / 한도·못 읽음 0
+- 모드·언어·윈도우·해상도별 모두 100% (다크 36, 영어 24, 윈도우 10 44, 4K 8칸 포함)
+- 지표 ① 목표 90% 넘음. 구현 뒤 하윤(QA)이 정답표 파란 칸을 다시 채워 확인
+- 남은 시험: 별도묶음 B01\~B16 (파일 이름이 달라 스크립트에 이름 맞추기를 더해야 함), 흐린 사진·한도 초과 `[제안]`
