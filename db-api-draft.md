@@ -8,7 +8,7 @@
 - 가짜 응답: 기본, 예산 부족, 품절, 공유용, 영상 편집, 가벼운 게임, 덜 고른 견적, 불가 견적을 만들었다(12/24). 업그레이드는 추천 규칙을 확인한 뒤에 만든다.
 - v0.2에서 바뀐 것(12/23): 03 요구사항과 맞춰 보고 업그레이드 추천(R8, 3-2), 읽기 실패 안내(R9, 3-9), 공유 견적의 품절 대체품(R14, 3-3)을 넣었다. 예시의 부품 번호와 가격을 12/23 값으로 고쳤다.
 - v0.3에서 바뀐 것(12/24): 05 v0.6, 06 v0.3, 07 v0.3과 맞췄다. 그래픽카드 두께와 쿨러 폭 검사, 구형 그래픽카드 길이, 업그레이드 예산, 함께 나온 견적, 대체품 규칙, 케이스 치수 범위를 넣었다.
-- 12/28에 바뀐 것: 로컬 AI는 시스템 램에서 8GB를 뺀다(3-3). 영상 편집은 램과 그래픽카드 메모리가 둘 다 모자라면 버거움이다(3-3). 다른 용도 확인은 판정만 보여 준다(3-7).
+- 12/28에 바뀐 것: 로컬 AI는 시스템 램에서 8GB를 뺀다(3-3). 영상 편집은 램과 그래픽카드 메모리가 둘 다 모자라면 버거움이다(3-3). 다른 용도 확인은 판정만 보여 준다(3-7). 저장장치는 두 개일 수 있고, 해결 부품에 `added`를 더했다(3-5).
 
 누가 어디를 보면 되나:
 
@@ -294,9 +294,9 @@ EVAL-1의 조건 100개 시험은 서버 안에서 같은 코드를 돌리므로
       "actual": 338, "limit": 300, "over": 38, "unit": "mm",
       "message": "그래픽카드가 케이스보다 38mm 길어요",
       "fixes": [
-        { "kind": "GPU", "partId": 161, "name": "GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB", "priceDiff": -63160, "verdictAfter": "PASS" },
-        { "kind": "CASE", "partId": 54, "name": "darkFlash DRX90 AERO MESH RGB 블랙", "priceDiff": 33990, "verdictAfter": "PASS" },
-        { "kind": "CASE", "partId": 53, "name": "DAVEN D7 Mesh 세븐팬 블랙", "priceDiff": 27970, "verdictAfter": "WARN" }
+        { "kind": "GPU", "partId": 161, "name": "GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB", "priceDiff": -63160, "verdictAfter": "PASS", "added": false },
+        { "kind": "CASE", "partId": 54, "name": "darkFlash DRX90 AERO MESH RGB 블랙", "priceDiff": 33990, "verdictAfter": "PASS", "added": false },
+        { "kind": "CASE", "partId": 53, "name": "DAVEN D7 Mesh 세븐팬 블랙", "priceDiff": 27970, "verdictAfter": "WARN", "added": false }
       ]
     },
     {
@@ -304,8 +304,8 @@ EVAL-1의 조건 100개 시험은 서버 안에서 같은 코드를 돌리므로
       "actual": 175, "limit": 160, "over": 15, "unit": "mm",
       "message": "전원 케이블이 옆판에 눌릴 수 있어요. 케이블 자리까지 15mm 모자라요",
       "fixes": [
-        { "kind": "GPU", "partId": 161, "name": "GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB", "priceDiff": -63160, "verdictAfter": "PASS" },
-        { "kind": "CASE", "partId": 54, "name": "darkFlash DRX90 AERO MESH RGB 블랙", "priceDiff": 33990, "verdictAfter": "PASS" }
+        { "kind": "GPU", "partId": 161, "name": "GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB", "priceDiff": -63160, "verdictAfter": "PASS", "added": false },
+        { "kind": "CASE", "partId": 54, "name": "darkFlash DRX90 AERO MESH RGB 블랙", "priceDiff": 33990, "verdictAfter": "PASS", "added": false }
       ]
     }
   ],
@@ -323,6 +323,7 @@ EVAL-1의 조건 100개 시험은 서버 안에서 같은 코드를 돌리므로
 - 3D는 `dimensions`로 크기를 잡고 `stopAt`에서 멈춘 뒤 `issues`의 mm를 그대로 보여 준다. 화면에서 다시 계산하지 않는다.
 - 불가가 없으면 `stopAt`은 `null`이다. 주의만 있으면 멈추지 않고 끝에 보여 준다 `[제안]`.
 - `verdictAfter`는 그 부품 하나만 바꿨을 때 견적 전체의 판정이다. 통과가 되는 것을 먼저, 그 안에서 싼 순서로 준다 `[제안]`.
+- 해결 부품의 `added`가 `true`면 지금 것을 두고 하나 더 사는 것이다. 저장장치만 그렇다. 4번에는 지금 저장장치와 새 저장장치를 함께 보낸다. 보드에 M.2 슬롯이 남을 때만 준다 `[제안]`.
 - 고칠 부품을 누르면 4번을 부르고 5번을 다시 부른다.
 
 검사에 걸리는 부품이 모두 `owned`면 그 검사는 하지 않는다. 이미 같이 쓰고 있는 조합이라서다. 새로 사는 부품이 하나라도 있으면 검사한다(12/24 확정, PM).
@@ -342,7 +343,7 @@ EVAL-1의 조건 100개 시험은 서버 안에서 같은 코드를 돌리므로
 | `COOLER_GPU` | 여유가 5mm 미만이면 주의. 여유 = `cpu_to_x16_mm` − 쿨러 폭 ÷ 2 − 5(뒤판 `[제안]`) | CHK-4 |
 | `RADIATOR_MOUNT` | 케이스 윗면에 들어간다고 확인되지 않았거나 라디에이터가 더 크면 불가 | CHK-5 |
 | `COOLER_RAM` | 공랭 쿨러에 높이 40mm 이상 램이면 주의 | CHK-5 |
-| `BALANCE_RAM` `BALANCE_STORAGE` `BALANCE_PSU` `BALANCE_BOARD` | 주의. 램은 용량만 보고 속도는 보지 않는다. 최상급 그래픽카드도 게임이면 32GB부터 통과다(12/24 확정, PM) | CHK-6 |
+| `BALANCE_RAM` `BALANCE_STORAGE` `BALANCE_PSU` `BALANCE_BOARD` | 주의. 램은 용량만 보고 속도는 보지 않는다. 최상급 그래픽카드도 게임이면 32GB부터 통과다(12/24 확정, PM). 저장장치는 용량을 모두 더해서 보고, 영상 편집·로컬 AI는 1TB를 더한 값과 비교한다. 9950X 작업용은 램 64GB부터 통과다(12/28 확정, PM) | CHK-6 |
 | `BALANCE_CASE` | 주의. 중상급 이상 그래픽카드에 `front_type`이 `MESH`가 아니고 `has_intake_fan`이 `false`일 때(12/24 확정, PM). 직접 넣은 케이스는 앞면을 묻지 않으므로 보지 않는다 `[제안]` | CHK-6 |
 | `GPU_ASSUMED` | 주의. 제품을 몰라 가장 긴 것으로 판정함. 구형 그래픽카드는 가장 긴 제품도 들어가면 통과 | OWN-3 |
 | `DATA_MISSING` | 주의. 사용자가 부품을 모를 때(12/23 확정, PM)와 우리 자료에 값이 없을 때 `[제안]` | 전체 |
@@ -465,6 +466,7 @@ EVAL-1의 조건 100개 시험은 서버 안에서 같은 코드를 돌리므로
 - 영상 편집은 10비트 4:2:2 영상을 하드웨어로 푸는 부품이 있는지 본다. RTX 50 그래픽카드와 11세대 이상 퀵싱크 CPU가 둘 다 없으면 `COLOR`(색보정)일 때만 한 단계 내린다. `CUT`(컷 편집)은 내리지 않고 안내만 보여 준다(12/24 확정, PM·종민). 모두 내리면 가진 부품 조합 400개 중 260개가 걸려서 색보정으로 좁혔다. H.264 4:2:2는 판정하지 않는다.
 - `has_422_decode`에 넣을 값(종민 12/24 조사): 파는 CPU는 울트라 250K Plus, 270K Plus, 285K가 `true`이고 225F와 라이젠은 `false`다. 가진 CPU는 i5-11400, i5-12400, i7-12700, i5-13400, i5-13600K, i5-14400, i7-14700K가 `true`이고 나머지 13개는 `false`다. 칩셋은 RTX 50만 `true`이고, 가진 그래픽카드 20개는 모두 `false`다. 12/24에 더한 12개 중에는 RTX 5060 Ti 8GB만 `true`다.
 - 케이스 9개의 슬롯 수는 `ideas/data/case-slots-20261224.tsv`, 보드 9개의 슬롯 위치와 CPU까지 거리는 `ideas/data/board-slots-20261224.tsv`에 있다. 보드 값은 사진으로 재서 2mm쯤 틀릴 수 있다. 두 값이 비면 `DATA_MISSING` 주의다.
+- 보드 9개의 SSD용 M.2 슬롯 수는 `ideas/data/board-m2-20261228.tsv`에 있다. `board_spec`에 `m2_slots` 칸을 새로 더해야 한다. SSD가 두 개인 견적은 2개 이상인 보드만 쓴다(12/28 확정, PM).
 - `has_intake_fan`에 넣을 값: DMO21과 R120은 뒤 팬만 있어 `false`, 나머지 7개는 앞이나 옆에 팬이 있어 `true`다. 출처는 `ideas/data/case-mounts-20261223.tsv`에 있다.
 - 구형 그래픽카드 27개는 칩셋마다 가장 긴 제품의 길이를 `length_mm`에 넣고 `GPU_ASSUMED`로 판정한다(12/24 확정, PM). 값과 출처는 `ideas/data/owned-gpu-max-length-20261224.tsv`(20개)와 `ideas/data/owned-gpu-add7-20261228.tsv`(7개)에 있다.
 - 그래픽카드 220개의 길이, 높이, 권장 파워, 전원 단자는 빈칸이 없다(12/23). 새로 채운 21개의 출처는 `ideas/data/gpu-fill-20261223.tsv`에 있다. 제조사 권장 파워는 출처끼리 다르면 큰 값을 쓰고, 값이 없으면 같은 칩셋의 다른 제품 중 가장 큰 값을 쓴다(12/23 확정, PM).
