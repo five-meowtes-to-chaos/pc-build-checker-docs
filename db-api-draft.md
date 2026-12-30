@@ -377,7 +377,15 @@ EVAL-1의 조건 100개 시험은 서버 안에서 같은 코드를 돌리므로
 
 ### 3-7. 다른 용도 확인: `GET /builds/{code}/performance`
 
-`?purpose=LOCAL_AI&task=CODING`처럼 묻는다. 3-3의 `performance`와 같은 모양이다. 예상 성능과 근거 숫자만 주고, 버거울 때 바꿀 부품은 추천하지 않는다(12/28 확정, PM). 1차에 넣고 석민이 1/10까지 만든다.
+용도마다 주소에 붙이는 값이 다르다. 고를 수 있는 값은 3-2와 같다. 답은 3-3의 `performance`와 같은 모양이다. 예상 성능과 근거 숫자만 주고, 버거울 때 바꿀 부품은 추천하지 않는다(12/28 확정, PM). 1차에 넣고 석민이 1/10까지 만든다.
+
+| 용도 | 묻는 예 |
+|---|---|
+| 게임 | `?purpose=GAME&gameGroup=AAA&resolution=QHD&targetFps=60&rayTracing=false` (`LIGHT`면 `gameGroup`까지만, `rayTracing`은 빼면 꺼짐) |
+| 영상 편집 | `?purpose=VIDEO&resolution=UHD&work=COLOR` |
+| 로컬 AI | `?purpose=LOCAL_AI&task=CODING` (내 PC에서 직접 돌릴 때만 묻는다) |
+
+직접 고른 견적에도 물을 수 있고, 물어도 견적의 조건은 바뀌지 않는다. 그래픽카드나 CPU를 고르지 않았으면 `level`이 `null`이고 `notice`가 "그래픽카드와 CPU를 고르면 예상 성능을 볼 수 있어요"이다. 가벼운 게임(`LIGHT`)은 고른 부품과 상관없이 `level`이 `null`이고 `notice`가 "가벼운 게임은 입문 등급 그래픽카드면 충분해요"이다(12/30 확정, PM). 값이 빠지거나 틀리면 400이다.
 
 ```json
 { "purpose": "LOCAL_AI", "level": "GOOD", "target": 12, "value": 12, "unit": "GB", "estimated": false, "settings": null, "measuredOn": null, "notice": null }
