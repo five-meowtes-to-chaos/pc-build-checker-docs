@@ -327,17 +327,27 @@ EVAL-1의 조건 100개 시험은 서버 안에서 같은 코드를 돌리므로
     }
   ],
   "dimensions": {
-    "GPU": { "lengthMm": 338, "thickMm": 50, "heightMm": 140 },
-    "CASE": { "widthMm": 195, "heightMm": 387, "depthMm": 325, "gpuMaxMm": 300, "coolerMaxMm": 160, "psuMaxMm": 160 },
-    "COOLER": { "type": "AIR", "widthMm": 125, "depthMm": 92, "heightMm": 154.5 },
-    "RAM": { "sticks": 2, "heightMm": 32 },
+    "GPU": { "lengthMm": 338, "thickMm": 50, "heightMm": 140, "shape": null, "color": null },
+    "CASE": { "widthMm": 195, "heightMm": 387, "depthMm": 325, "gpuMaxMm": 300, "coolerMaxMm": 160, "psuMaxMm": 160, "shape": "TOWER", "frontType": "MESH", "color": "블랙" },
+    "COOLER": { "type": "AIR", "widthMm": 125, "depthMm": 92, "heightMm": 154.5, "radFans": null, "shape": "SINGLE", "color": null },
+    "RAM": { "sticks": 2, "heightMm": 32, "shape": "HEATSINK", "color": null },
     "PSU": { "lengthMm": 150 },
-    "BOARD": { "formFactor": "M-ATX", "ramSlots": 2 }
+    "BOARD": { "formFactor": "M-ATX", "ramSlots": 2, "shape": null, "color": null }
   }
 }
 ```
 
 - 3D는 `dimensions`로 크기를 잡고 `stopAt`에서 멈춘 뒤 `issues`의 mm를 그대로 보여 준다. 화면에서 다시 계산하지 않는다.
+- 3D 그림에 쓰려고 `shape`, `color`, `frontType`, `radFans`를 더 보낸다(12/31, #114). `shape`와 `color`는 판정에 쓰지 않는다. `radFans`는 수랭 라디에이터의 120mm 팬 수다. `shape`가 `null`이면 기본 모양, `color`가 `null`이면 블랙으로 그린다.
+
+| 부품 | `shape` | `null`이면 |
+|---|---|---|
+| 케이스 | `TOWER` 기본 탑, `DUAL` 보드 뒤에 파워 칸이 따로 있는 넓은 케이스 | (늘 값이 있음) |
+| 그래픽카드 | `GAMING` 회색 백플레이트 3팬, `AERO` 흰색 3팬 | 길이와 색으로 고름 |
+| 메인보드 | `COVERED` 덮개와 방열판이 기판을 많이 가림 | 기본 보드 |
+| 쿨러 (공랭만) | `SINGLE` 방열판 하나, `DUAL` 방열판 둘 | 싱글 |
+| 램 | `BARE` 방열판 없음, `HEATSINK` 방열판, `RGB` 위에 조명 | 방열판 |
+
 - 불가가 없으면 `stopAt`은 `null`이다. 주의만 있으면 멈추지 않고 끝에 보여 준다 `[제안]`.
 - `verdictAfter`는 그 부품 하나만 바꿨을 때 견적 전체의 판정이다. 통과가 되는 것을 먼저, 그 안에서 싼 순서로 준다 `[제안]`.
 - 해결 부품의 `added`가 `true`면 지금 것을 두고 하나 더 사는 것이다. 저장장치만 그렇다. 4번에는 지금 저장장치와 새 저장장치를 함께 보낸다. 보드에 M.2 슬롯이 남을 때만 준다 `[제안]`.
